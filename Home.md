@@ -15,14 +15,14 @@ The idea of this project is to investigate and automate the security response ac
 I made use of a feature called "Watchlist" in Azure Sentinel wherein I have created a watchlist which contains a csv file with list of all the terminated users of an organization.
 This watchlist will be used as a lookup data in the below Analytical rules to generate incidents in Azure Sentinel.
 
-* I have created two use cases or Analytical rules to find sign-ins and azure activity done by the terminated users after leaving an organization.
+* I have created two use cases or **Analytical rules** to find sign-ins and azure activity done by the terminated users after leaving an organization.
 
-Use Case 1 :
-MonitorTerminatedUserLogin and azure activity
+**Use Case 1 :**
+**MonitorTerminatedUserLogin and azure activity**
 
 The Analytical rule "MonitorTerminatedUserLogin and azure activity" shows all the azure activities done by the terminated user and triggers an incident in azure sentinel for investigation by the security team
 
-Description:
+**Description:**
 This analytical rule monitors users from terminated users watchlist and triggers an alert and incident when there is a successful login followed by azure activity for the terminated users from the watchlist.
 
 Tactics:
@@ -43,12 +43,12 @@ AzureActivity
 | extend CallerIpAddress = IP_Entity
 
 
-Use Case 2:
-MonitorTerminatedUser Sign in activity
+**Use Case 2:**
+**MonitorTerminatedUser Sign in activity**
 
 The Analytical rule "MonitorTerminatedUser Sign in activity" monitors the terminated user sign-in logs and triggers an incident when there is a sign-in by the terminated user from the watchlist.
 
-Description:
+**Description:**
 This analytical rule monitors users from terminated users watchlist and triggers an alert and incident when there is a successful login for the terminated users from the watchlist.
 
 Tactics:
@@ -68,6 +68,6 @@ The motive of the above use cases is to get lookup data from the watchlist for a
 
 * Once the Security team investigates the incident and concludes the user activity and sign-in is suspicious then they can run a playbook/logic app to disable the terminated user account which is still active in the Azure Active Directory.
 
-As a response action I have created a playbook called "Disable_CompromisedTerminatedUsers", which will immediately take action and disable the terminated/compromised user account in Azure Active Directory.
+As a response action I have created a **playbook** called **"Disable_CompromisedTerminatedUsers"**, which will immediately take action and disable the terminated/compromised user account in Azure Active Directory.
 
-* Finally, I have used Power BI service to export the terminated user sign-ins and azure activity as reports and generate visualizations for clear understanding and audit purpose using M query in Azure Sentinel, which allows security team to maintain end to end sign-in and azure activity log reports of the terminated users.
+* Finally, I have used **Power BI service** to export the terminated user sign-ins and azure activity as reports and generate visualizations for clear understanding and audit purpose using M query in Azure Sentinel, which allows security team to maintain end to end sign-in and azure activity log reports of the terminated users.
